@@ -71,58 +71,65 @@ const FAQS: FaqItem[] = [
 
 export default function FaqPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-16">
-      <Reveal>
-        <div className="border-l-4 border-main pl-4">
-          <p className="text-xs font-bold tracking-[0.2em] text-sub-gold">FAQ</p>
-          <h1 className="mt-1 text-2xl font-bold text-black">よくある質問</h1>
+    <div className="px-4 pt-12 pb-12 sm:px-8 lg:pt-[100px] lg:pr-[50px] lg:pl-[200px]">
+      <div className="mx-auto max-w-[1160px] rounded-[40px] bg-white px-6 pb-20 lg:rounded-[60px] lg:px-[70px] lg:pb-[100px]">
+        <div className="-mt-6 mb-14 pt-2 text-center lg:-mt-9">
+          <h1 className="font-en text-4xl font-semibold tracking-[0.1em] text-main sm:text-5xl">
+            FAQ
+          </h1>
+          <p className="mt-2 text-sm font-semibold tracking-[0.15em] text-sub-gold">
+            よくある質問
+          </p>
         </div>
-      </Reveal>
 
-      <div className="mt-8 flex flex-col gap-5">
-        {FAQS.map((f, i) => (
-          <Reveal key={f.q} delay={i * 50}>
-            <div className="rounded-xl border border-border bg-white p-6">
-              <p className="font-bold leading-snug text-main">Q. {f.q}</p>
-              <div className="mt-3 space-y-2 text-sm leading-7 text-black/80">
-                {f.a.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-                {f.bullets && (
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-black/75">
-                    {f.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                )}
-                {f.link && (
-                  <p className="pt-1">
-                    <a
-                      href={f.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-bold text-main hover:underline"
-                    >
-                      {f.link.label}
-                    </a>
-                  </p>
-                )}
+        <div className="mx-auto flex max-w-[760px] flex-col divide-y divide-border">
+          {FAQS.map((f, i) => (
+            <Reveal key={f.q} delay={i * 40}>
+              <div className="py-8">
+                <p className="text-base font-bold leading-relaxed tracking-[0.08em] text-main">
+                  <span className="font-en mr-2 text-sub-gold">Q.</span>
+                  {f.q}
+                </p>
+                <div className="mt-4 space-y-2.5 pl-6 text-sm leading-[2] tracking-[0.08em] text-black">
+                  {f.a.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                  {f.bullets && (
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-black/80">
+                      {f.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {f.link && (
+                    <p className="pt-1">
+                      <a
+                        href={f.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-bold text-main hover:bg-hover"
+                      >
+                        {f.link.label}
+                      </a>
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+            </Reveal>
+          ))}
+        </div>
 
-      <Reveal delay={200}>
         <div className="mt-10 text-center">
           <Link
             href="/contact/"
-            className="inline-block rounded-full border border-main bg-white px-7 py-3 text-sm font-bold text-main transition-colors hover:bg-beige"
+            className="studio-btn px-8 py-3.5 text-sm font-semibold tracking-[0.08em]"
           >
-            お問い合わせページへ →
+            <span className="font-en text-base">CONTACT</span>
+            <span>お問い合わせ</span>
+            <span className="studio-btn-arrow">▸</span>
           </Link>
         </div>
-      </Reveal>
+      </div>
     </div>
   );
 }

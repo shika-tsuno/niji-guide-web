@@ -18,19 +18,19 @@ export default function HeroSearchForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto mt-8 flex w-full max-w-xl flex-col gap-3 sm:flex-row"
+      className="flex w-full max-w-[500px] flex-row items-stretch"
     >
       <input
         type="text"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="作品名・企業名・略称で検索（例：原神、ブルアカ、集英社）"
+        placeholder="Search"
         aria-label="作品名・企業名で検索"
-        className="flex-1 rounded-full bg-white px-5 py-3.5 text-sm text-black shadow-sm outline-none ring-2 ring-transparent focus:ring-sub-gold"
+        className="font-en h-[50px] flex-1 border border-r-0 border-[#eeeeee] bg-white px-4 text-base text-[#333333] outline-none placeholder:text-[#aeaeae] focus:border-main"
       />
       <button
         type="submit"
-        className="rounded-full bg-sub-gold px-8 py-3.5 text-sm font-bold text-white shadow-sm transition-transform hover:scale-105"
+        className="h-[50px] w-[100px] shrink-0 bg-main text-[15px] font-bold tracking-[0.08em] text-white transition-opacity hover:opacity-90"
       >
         さがす
       </button>

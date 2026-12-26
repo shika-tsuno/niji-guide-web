@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Zen_Kaku_Gothic_New } from "next/font/google";
+import { Raleway, Zen_Kaku_Gothic_New } from "next/font/google";
 import Link from "next/link";
 import Header from "@/components/Header";
 import "./globals.css";
@@ -8,6 +8,12 @@ const zenKaku = Zen_Kaku_Gothic_New({
   variable: "--font-zen-kaku",
   subsets: ["latin"],
   weight: ["400", "500", "700", "900"],
+});
+
+const raleway = Raleway({
+  variable: "--font-raleway",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -22,42 +28,62 @@ export const metadata: Metadata = {
   },
 };
 
+const FOOTER_LINKS = [
+  { href: "/guideline/", label: "GUIDELINE" },
+  { href: "/about/", label: "ABOUT US" },
+  { href: "/faq/", label: "FAQ" },
+  { href: "/contact/", label: "CONTACT" },
+];
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja" className={`${zenKaku.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+    <html
+      lang="ja"
+      className={`${zenKaku.variable} ${raleway.variable} h-full antialiased`}
+    >
+      <body className="relative flex min-h-full flex-col overflow-x-hidden">
+        {/* Studio-style fixed beige backdrop panel */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10 pl-0 lg:pl-[230px]"
+        >
+          <div className="ml-auto h-[82%] w-full rounded-bl-[40px] bg-beige lg:w-[95%]" />
+        </div>
+
         <Header />
-        <main className="flex-1">{children}</main>
-        <footer className="border-t border-border bg-beige">
-          <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-10 text-sm text-black/70">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <Link href="/" className="text-base font-bold text-main">
-                二次創作ガイドライン<span className="text-sub-gold">.com</span>
+
+        <main className="flex-1 pt-16 lg:pt-0">{children}</main>
+
+        <footer className="relative z-10 mt-16 bg-bg-deep px-6 py-12 text-center text-main">
+          <div className="mx-auto flex max-w-4xl flex-col items-center">
+            <nav className="mb-10 flex flex-wrap justify-center gap-x-6 gap-y-2">
+              {FOOTER_LINKS.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="font-en px-1.5 py-0.5 text-sm font-semibold tracking-[0.1em] transition-colors hover:bg-hover"
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+
+            <Link
+              href="/"
+              className="mb-5 text-xl font-medium tracking-[0.08em] text-main md:text-2xl"
+            >
+              二次創作ガイドライン.com
+            </Link>
+
+            <div className="flex flex-wrap items-center justify-center gap-5 text-[11px] tracking-[0.08em] text-main/85">
+              <Link
+                href="/privacy-policy/"
+                className="font-en px-1 py-0.5 hover:bg-hover"
+              >
+                PRIVACY POLICY
               </Link>
-              <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium">
-                <Link href="/guideline/" className="hover:text-main">
-                  ガイドライン一覧
-                </Link>
-                <Link href="/about/" className="hover:text-main">
-                  About
-                </Link>
-                <Link href="/faq/" className="hover:text-main">
-                  FAQ
-                </Link>
-                <Link href="/privacy-policy/" className="hover:text-main">
-                  プライバシーポリシー
-                </Link>
-                <Link href="/contact/" className="hover:text-main">
-                  お問い合わせ
-                </Link>
-              </div>
+              <span className="font-en">©2026 Tsuno Shikano</span>
             </div>
-            <p className="text-xs leading-relaxed text-black/55">
-              ※当サイトは各権利元の公式ガイドラインへの導線を整理した非公認のまとめサイトです。最新の正確な内容は必ず各公式サイトをご確認ください。
-            </p>
-            <p className="text-xs text-black/55">
-              © 2026 Tsuno Shikano / 二次創作ガイドライン.com
-            </p>
           </div>
         </footer>
       </body>

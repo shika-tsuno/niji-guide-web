@@ -19,17 +19,53 @@
   --color-bg-deep: var(--color-bg-deep);
   --color-border: var(--color-border);
   --color-hover: var(--color-hover);
-  --font-sans: var(--font-zen-kaku);
+  --font-sans: var(--font-zen-kaku), "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-en: var(--font-raleway), sans-serif;
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-black);
+  border-left: 2px solid var(--color-main);
+}
+
+.font-en {
+  font-family: var(--font-raleway), sans-serif;
+}
+
+/* Studio-style CTA button: 4px radius -> capsule pill on hover */
+.studio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-main);
+  color: #ffffff;
+  border: 2px solid var(--color-main);
+  border-radius: 4px;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-radius 0.35s ease;
+}
+
+.studio-btn:hover {
+  background-color: transparent;
+  color: var(--color-main);
+  border-radius: 9999px;
+}
+
+.studio-btn .studio-btn-arrow {
+  transition: transform 0.35s ease;
+}
+
+.studio-btn:hover .studio-btn-arrow {
+  transform: translateX(4px);
 }
 
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(20px);
   transition:
     opacity 0.6s cubic-bezier(0.4, 0.4, 0, 1),
     transform 0.6s cubic-bezier(0.4, 0.4, 0, 1);

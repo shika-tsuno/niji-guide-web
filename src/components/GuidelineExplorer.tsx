@@ -3,7 +3,9 @@
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Guideline } from "@/lib/microcms";
-import GuidelineCard from "@/components/GuidelineCard";
+import GuidelineCard, {
+  getCategoryBadgeStyle,
+} from "@/components/GuidelineCard";
 import Reveal from "@/components/Reveal";
 
 function normalizeText(value: string): string {
@@ -82,66 +84,67 @@ export default function GuidelineExplorer({
 
   return (
     <>
-      <Reveal>
-        <h1 className="text-2xl font-bold text-black">ガイドライン一覧</h1>
-        <p className="mt-2 text-sm text-black/60">
-          {filtered.length} 件のガイドライン
-          {filtered.length !== items.length ? `（全 ${items.length} 件中）` : ""}
-        </p>
-      </Reveal>
-
-      <Reveal delay={80}>
-        <form
-          onSubmit={handleSubmit}
-          className="mt-8 flex flex-col gap-4 sm:flex-row"
+      {/* Search bar */}
+      <form
+        onSubmit={handleSubmit}
+        className="mx-auto flex w-full max-w-[540px] flex-row items-stretch"
+      >
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="作品名・企業名・略称で検索"
+          className="h-[48px] flex-1 border border-r-0 border-[#eeeeee] bg-white px-4 text-sm text-[#333333] outline-none placeholder:text-[#aeaeae] focus:border-main"
+        />
+        <button
+          type="submit"
+          className="h-[48px] w-[96px] shrink-0 bg-main text-sm font-bold tracking-[0.08em] text-white transition-opacity hover:opacity-90"
         >
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="作品名・企業名で検索"
-            className="flex-1 rounded-full border border-border bg-white px-5 py-3 text-sm outline-none focus:border-main"
-          />
-          <button
-            type="submit"
-            className="rounded-full bg-main px-6 py-3 text-sm font-bold text-white"
-          >
-            検索
-          </button>
-        </form>
+          さがす
+        </button>
+      </form>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => handleCategoryClick("")}
-            className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
-              !selectedCategory
-                ? "border-main bg-main text-white"
-                : "border-border bg-white text-black/70 hover:bg-hover"
-            }`}
-          >
-            すべて
-          </button>
-          {availableCategories.map((c) => (
+      {/* Studio-style category tags (border-radius: 2px) */}
+      <div className="mx-auto mt-6 flex max-w-[780px] flex-wrap items-center justify-center gap-2.5">
+        <button
+          type="button"
+          onClick={() => handleCategoryClick("")}
+          className={`font-en rounded-[2px] px-3 py-1 text-xs font-bold tracking-[0.1em] transition-opacity ${
+            !selectedCategory
+              ? "bg-main text-white"
+              : "bg-beige text-main hover:opacity-80"
+          }`}
+        >
+          ALL
+        </button>
+        {availableCategories.map((c) => {
+          const badge = getCategoryBadgeStyle(c);
+          const active = selectedCategory === c;
+          return (
             <button
               key={c}
               type="button"
               onClick={() => handleCategoryClick(c)}
-              className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
-                selectedCategory === c
-                  ? "border-main bg-main text-white"
-                  : "border-border bg-white text-black/70 hover:bg-hover"
+              className={`rounded-[2px] px-2.5 py-1 text-xs font-bold tracking-[0.08em] transition-all ${
+                active ? "ring-2 ring-main ring-offset-2" : "opacity-85 hover:opacity-100"
               }`}
+              style={{ backgroundColor: badge.bg, color: badge.text }}
             >
               {c}
             </button>
-          ))}
-        </div>
-      </Reveal>
+          );
+        })}
+      </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+      <p className="mt-6 text-center text-xs tracking-[0.1em] text-main/70">
+        {filtered.length} 件のガイドライン
+        {filtered.length !== items.length ? `（全 ${items.length} 件中）` : ""}
+      </p>
+
+      {/* Studio-style 2-column grid */}
+      <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2">
         {filtered.map((item, i) => (
-          <Reveal key={item.id} delay={(i % 6) * 60}>
+          <Reveal key={item.id} delay={(i % 6) * 40}>
             <GuidelineCard item={item} />
           </Reveal>
         ))}
