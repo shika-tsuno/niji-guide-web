@@ -23,7 +23,8 @@ export type Guideline = {
   revisedAt: string;
 };
 
-const LIST_FIELDS = "id,title,cover,category,source,publishedAt,revisedAt";
+const LIST_FIELDS =
+  "id,title,category,source,company,aliases,summary,lastCheckedAt,publishedAt,revisedAt";
 
 export async function getAllGuidelines(): Promise<Guideline[]> {
   return client.getAllContents<Guideline>({
@@ -67,13 +68,10 @@ export async function getGuideline(id: string) {
 }
 
 export const CATEGORIES = [
+  "雑誌",
+  "出版社",
   "アニメ",
   "マンガ",
+  "VTuber",
   "ゲーム",
-  "Vtuber・配信者",
-  "ライトノベル・小説",
-  "音楽・アイドル",
-  "特撮・実写",
-  "同人・インディー",
-  "その他",
 ] as const;
