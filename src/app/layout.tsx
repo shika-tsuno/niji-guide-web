@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Zen_Kaku_Gothic_New } from "next/font/google";
 import Link from "next/link";
+import Header from "@/components/Header";
 import "./globals.css";
 
 const zenKaku = Zen_Kaku_Gothic_New({
@@ -12,56 +13,51 @@ const zenKaku = Zen_Kaku_Gothic_New({
 export const metadata: Metadata = {
   title: "二次創作ガイドライン.com",
   description:
-    "同人誌も、コスプレも、二次創作をするなら二次創作ガイドライン.comへ。各作品のガイドライン置き場です。",
+    "二次創作するなら、まず検索。各出版社・ゲーム会社・事務所が公開している二次創作ガイドラインを横断して探せる「ガイドラインの図書館」です。",
   openGraph: {
     title: "二次創作ガイドライン.com",
     description:
-      "同人誌も、コスプレも、二次創作をするなら二次創作ガイドライン.comへ。各作品のガイドライン置き場です。",
+      "二次創作するなら、まず検索。各出版社・ゲーム会社・事務所が公開している二次創作ガイドラインを横断して探せる「ガイドラインの図書館」です。",
     type: "website",
   },
 };
 
-const NAV_LINKS = [
-  { href: "/guideline", label: "ガイドライン一覧" },
-  { href: "/about", label: "About" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/contact", label: "お問い合わせ" },
-];
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className={`${zenKaku.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
-        <header className="sticky top-0 z-40 border-b border-border bg-white/90 backdrop-blur">
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-            <Link href="/" className="text-lg font-bold text-main">
-              二次創作ガイドライン<span className="text-sub-gold">.com</span>
-            </Link>
-            <nav className="hidden gap-6 text-sm font-medium text-black md:flex">
-              {NAV_LINKS.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="transition-colors hover:text-main"
-                >
-                  {l.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </header>
+      <body className="flex min-h-full flex-col">
+        <Header />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-border bg-beige">
-          <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 text-sm text-black/70">
-            <div className="flex flex-wrap gap-4">
-              <Link href="/privacy-policy" className="hover:text-main">
-                プライバシーポリシー
+          <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-10 text-sm text-black/70">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <Link href="/" className="text-base font-bold text-main">
+                二次創作ガイドライン<span className="text-sub-gold">.com</span>
               </Link>
-              <Link href="/contact" className="hover:text-main">
-                お問い合わせ
-              </Link>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium">
+                <Link href="/guideline/" className="hover:text-main">
+                  ガイドライン一覧
+                </Link>
+                <Link href="/about/" className="hover:text-main">
+                  About
+                </Link>
+                <Link href="/faq/" className="hover:text-main">
+                  FAQ
+                </Link>
+                <Link href="/privacy-policy/" className="hover:text-main">
+                  プライバシーポリシー
+                </Link>
+                <Link href="/contact/" className="hover:text-main">
+                  お問い合わせ
+                </Link>
+              </div>
             </div>
-            <p>© 二次創作ガイドライン.com</p>
+            <p className="text-xs leading-relaxed text-black/55">
+              ※当サイトは各権利元の公式ガイドラインへの導線を整理した非公認のまとめサイトです。最新の正確な内容は必ず各公式サイトをご確認ください。
+            </p>
+            <p className="text-xs text-black/55">
+              © 2026 Tsuno Shikano / 二次創作ガイドライン.com
+            </p>
           </div>
         </footer>
       </body>
